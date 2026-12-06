@@ -1,8 +1,8 @@
 {
 	"manifest_version": 3,
 	"name": "Noru",
-	"version": "1.7",
-	"description": "Redirects Google and Bing search requests to a filtered version (no ru, su, рф, kz, by, uz, kg, tj).",
+	"version": "1.8",
+	"description": "Redirects Google and Bing search requests to a filtered version (no ru/su/рф).",
 	"author": "(c) 2boom 2026",
 	"icons": {
 		"16": "icons/icon16.png",
@@ -32,8 +32,7 @@
 		"*://www.google.com.ua/*",
 		"*://google.com.ua/*",
 		"*://www.bing.com/*",
-		"*://bing.com/*",
-		"https://raw.githubusercontent.com/*"
+		"*://bing.com/*"
 	],
 	"declarative_net_request": {
 		"rule_resources": [
@@ -43,5 +42,21 @@
 				"path": "rules.json"
 			}
 		]
-	}
+	},
+	"content_scripts": [
+		{
+			"matches": [
+				"*://www.google.com/search*",
+				"*://google.com/search*",
+				"*://www.google.com.ua/search*",
+				"*://google.com.ua/search*",
+				"*://www.bing.com/search*",
+				"*://bing.com/search*"
+			],
+			"js": [
+				"content.js"
+			],
+			"run_at": "document_idle"
+		}
+	]
 }
